@@ -30,6 +30,7 @@ import Component300X250Ads from "../../imports/300X250Ads";
 import ListHeadlinesMayorsManor from "../../imports/ListHeadlines-69-97";
 import Section from "../../imports/Section-69-426";
 import InteractiveSubscribe from "./InteractiveSubscribe";
+import Reveal from "./Reveal";
 
 const imgFeaturedImage = "https://images.unsplash.com/photo-1771938429358-09d2637c1eaa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxob2NrZXklMjBnYW1lJTIwYWN0aW9ufGVufDF8fHx8MTc3MzU5MzIyM3ww&ixlib=rb-4.1.0&q=80&w=1080";
 const imgReferee = "https://images.unsplash.com/photo-1615015324755-69c2d6f3c3de?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxob2NrZXklMjByZWZlcmVlJTIwaWNlfGVufDF8fHx8MTc3Mzc3MTM0OHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral";
@@ -441,10 +442,12 @@ export default function HomePrototype() {
         {/* Content wrapper - max 1200px */}
         <div className="w-full max-w-[1200px] flex flex-col gap-[48px]">
           {/* Featured Section with Editor's Picks and Ad */}
-          <Section />
+          <Reveal>
+            <Section />
+          </Reveal>
 
           {/* Spotlight Section */}
-          <div className="w-full flex flex-col md:flex-row gap-0">
+          <Reveal className="w-full flex flex-col md:flex-row gap-0">
             <div className="w-full md:w-1/2">
               <img alt="Spotlight" className="w-full h-auto md:h-[442px] object-cover" src={imgSpotlight} />
             </div>
@@ -469,13 +472,13 @@ export default function HomePrototype() {
                 </p>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* 2-Column Grid Section */}
           <div className="w-full flex justify-center">
             <div className="w-full max-w-[1200px] grid grid-cols-1 lg:grid-cols-[780px_380px] gap-6 lg:gap-[40px]">
               {/* Left Column - 780px */}
-              <div className="w-full lg:max-w-[780px] flex flex-col gap-[40px]">
+              <Reveal className="w-full lg:max-w-[780px] flex flex-col gap-[40px]">
                 {/* 2x2 Grid of Articles */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-[40px]">
                   {/* Card 1 */}
@@ -539,10 +542,10 @@ export default function HomePrototype() {
                 <div className="w-full h-[47px]">
                   <ButtonMorePodcasts />
                 </div>
-              </div>
+              </Reveal>
 
               {/* Right Column - 380px */}
-              <div className="w-full flex flex-col gap-[40px]">
+              <Reveal className="w-full flex flex-col gap-[40px]" delay={0.15}>
                 <div className="h-[327px] w-full">
                   <Component300X250Ads />
                 </div>
@@ -590,12 +593,12 @@ export default function HomePrototype() {
                 <div className="w-full">
                   <ListHeadlinesMayorsManor />
                 </div>
-              </div>
+              </Reveal>
             </div>
           </div>
 
           {/* Trending Section - 3 Column Grid */}
-          <div className="w-full">
+          <Reveal className="w-full">
             {/* Trending Label Header */}
             <div className="content-stretch flex flex-col items-start relative shrink-0 w-full mb-6">
               <div aria-hidden="true" className="absolute border-[#999] border-b-[0.5px] border-solid inset-0 pointer-events-none" />
@@ -676,17 +679,17 @@ export default function HomePrototype() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Subscribe & Tickets Section */}
-          <div className="w-full max-w-[1200px]">
+          <Reveal className="w-full max-w-[1200px]">
             <InteractiveSubscribe />
-          </div>
+          </Reveal>
         </div>
       </div>
 
       {/* Footer */}
-      <footer className="bg-[#111] w-full px-4 md:px-12 py-12 md:py-20 z-[1]">
+      <Reveal as="footer" className="bg-[#111] w-full px-4 md:px-12 py-12 md:py-20 z-[1]">
         <div className="flex flex-col gap-12 md:gap-16 w-full max-w-[1200px] mx-auto">
           {/* Top Row - Logo and Social Icons */}
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -767,7 +770,7 @@ export default function HomePrototype() {
             </button>
           </div>
         </div>
-      </footer>
+      </Reveal>
     </div>
   );
 }
