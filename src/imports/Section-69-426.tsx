@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import imgFeaturedImage from "figma:asset/37a3ef8ceea7c4c2aa91ebde5a7452f6eabefbb4.png";
 import imgImage6 from "figma:asset/d9c885db4474efee935f50587302772a7bab1299.png";
+import ArticleLink from "../app/components/ArticleLink";
 import svgPaths from "./svg-lubgdmrf6i";
 
 type CopyProps = {
@@ -66,7 +67,7 @@ function PostHeadline({ className, author = "By Zach Dooley • Feb 6, 2021 • 
   const isFeatures = state === "Features";
   const isMentions = state === "Mentions";
   return (
-    <div className={className || "relative w-[276px]"}>
+    <ArticleLink label={label} className={clsx("block", className || "relative w-[276px]")}>
       <div className="content-stretch flex flex-col gap-[24px] items-start relative text-[#111] w-full">
         <div className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-full" data-name="Header">
           {isMentions && labelVisible && (
@@ -90,7 +91,7 @@ function PostHeadline({ className, author = "By Zach Dooley • Feb 6, 2021 • 
           {author}
         </p>
       </div>
-    </div>
+    </ArticleLink>
   );
 }
 type CardProps = {
@@ -107,7 +108,7 @@ function Card({ className, author = "By Zach Dooley • 1 hour ago • 54 commen
   const isLarge = states === "Large";
   const isSmallMobileOrSmall = ["Small Mobile", "Small"].includes(states);
   return (
-    <div className={className || `relative ${isLarge ? "w-[790px]" : ""}`}>
+    <ArticleLink label={label} className={clsx("block", className || `relative ${isLarge ? "w-[790px]" : ""}`)}>
       <div className={`content-stretch flex gap-[40px] items-start relative ${isLarge ? "flex-col w-full" : states === "Small" ? "flex-col" : ""}`}>
         {isSmallMobileOrSmall && (
           <>
@@ -141,7 +142,7 @@ function Card({ className, author = "By Zach Dooley • 1 hour ago • 54 commen
           </>
         )}
       </div>
-    </div>
+    </ArticleLink>
   );
 }
 

@@ -230,12 +230,12 @@ export default function InteractiveSubscribe() {
       </div>
 
       {/* Tickets Component */}
-      <div className="h-[244px] relative flex-1 w-full lg:w-[585px]" data-name="Tickets">
+      <div className="h-[244px] relative shrink-0 lg:shrink lg:flex-1 w-full lg:w-[585px]" data-name="Tickets">
         <img alt="Get Tickets" className="absolute block max-w-none size-full object-cover" src={imgTickets} />
-        <p className="absolute font-['Flama',sans-serif] inset-[80.74%_34.36%_13.52%_25.98%] leading-[24px] not-italic text-[19px] text-white uppercase whitespace-nowrap" style={{ fontWeight: 700 }}>
+        <p className="absolute font-['Flama',sans-serif] inset-[80.74%_34.36%_13.52%_25.98%] max-sm:inset-x-0 max-sm:text-center leading-[24px] not-italic text-[19px] text-white uppercase whitespace-nowrap" style={{ fontWeight: 700 }}>
           GET YOUR TICKETS HERE
         </p>
-        <div className="absolute inset-[81.24%_26.47%_13.21%_69.06%]" data-name="Path 175">
+        <div className="absolute inset-[81.24%_26.47%_13.21%_69.06%] max-sm:hidden" data-name="Path 175">
           <svg className="absolute block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 26.129 13.546">
             <path d={svgPaths.p3b14ed00} fill="white" id="Path 175" />
           </svg>

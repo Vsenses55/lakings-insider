@@ -1,8 +1,9 @@
 import { useState, useRef, useEffect } from "react";
+import { Link } from "react-router";
 
 type DropdownMenuItem = {
   label: string;
-  href?: string;
+  to?: string;
   onClick?: () => void;
 };
 
@@ -95,9 +96,12 @@ export default function NavDropdown({ label, items, className = "" }: NavDropdow
               {items.map((item, index) => {
                 const isHovered = hoveredIndex === index;
 
+                const Tag = item.to ? Link : "button";
+
                 return (
-                  <button
+                  <Tag
                     key={index}
+                    to={item.to as string}
                     onClick={() => handleItemClick(item)}
                     onMouseEnter={() => setHoveredIndex(index)}
                     onMouseLeave={() => setHoveredIndex(null)}
@@ -115,7 +119,7 @@ export default function NavDropdown({ label, items, className = "" }: NavDropdow
                     >
                       {item.label}
                     </p>
-                  </button>
+                  </Tag>
                 );
               })}
             </div>

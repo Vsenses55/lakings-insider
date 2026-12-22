@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ArticleLink from "./ArticleLink";
 import svgPathsSearch from "../../imports/svg-ui8wmhoccv";
 
 type SearchItemProps = {
@@ -97,11 +98,21 @@ export default function SearchBar({ isOpen, onClose }: SearchBarProps) {
                 </p>
               </div>
             </div>
-            <SearchItem label="Looking back on this date in LA Kings History" />
-            <SearchItem label="Kings Care Happenings - Fan Cutouts, Blood Drive" />
-            <SearchItem label="Anze Kopitar named January West Division Star" />
-            <SearchItem label="Final - Kings 6, Wild 3 - Doughty, McLellan" />
-            <SearchItem label="Matt Roy and Sean Walker injury updates" />
+            <ArticleLink label="Featured Stories" onClick={onClose}>
+              <SearchItem label="Looking back on this date in LA Kings History" />
+            </ArticleLink>
+            <ArticleLink label="Off the Ice" onClick={onClose}>
+              <SearchItem label="Kings Care Happenings - Fan Cutouts, Blood Drive" />
+            </ArticleLink>
+            <ArticleLink label="Featured Stories" onClick={onClose}>
+              <SearchItem label="Anze Kopitar named January West Division Star" />
+            </ArticleLink>
+            <ArticleLink label="Postgame Notes" onClick={onClose}>
+              <SearchItem label="Final - Kings 6, Wild 3 - Doughty, McLellan" />
+            </ArticleLink>
+            <ArticleLink label="Game Analysis" onClick={onClose}>
+              <SearchItem label="Matt Roy and Sean Walker injury updates" />
+            </ArticleLink>
           </div>
         )}
       </div>
