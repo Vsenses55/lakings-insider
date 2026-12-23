@@ -48,7 +48,7 @@ function ColumnItems({ className, children = null }: ColumnItemsProps) {
 
 export default function SiteFooter() {
   return (
-    <Reveal as="footer" className="bg-[#111] w-full px-4 md:px-12 py-12 md:py-20 z-[1]">
+    <Reveal as="footer" className="bg-[#111] w-full px-4 md:px-12 py-12 md:py-20 z-[5]">
       <div className="flex flex-col gap-12 md:gap-16 w-full max-w-[1200px] mx-auto">
         {/* Top Row - Logo and Social Icons */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
