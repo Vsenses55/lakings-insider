@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import clsx from "clsx";
 import imgAds from "figma:asset/7abbc6cb054696a20fcd790bf4232219b3f761c2.png";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
@@ -27,7 +28,14 @@ export default function SiteLayout({ title, background, children }: SiteLayoutPr
       </div>
 
       {/* White Container - 1296px with padding, content max 1200px */}
-      <div className="bg-white border border-[#ECECEC] flex flex-col gap-[48px] items-center justify-center overflow-clip p-6 md:p-12 relative w-full max-w-[1296px] z-[3]">
+      <div
+        className={clsx(
+          "bg-white border flex flex-col gap-[48px] items-center justify-center overflow-clip p-6 md:p-12 relative w-full max-w-[1296px] z-[3]",
+          // The outline only separates content from background artwork; elsewhere
+          // it stays transparent so the container keeps the same size.
+          background ? "border-[#ECECEC]" : "border-transparent"
+        )}
+      >
         {/* Content wrapper - max 1200px */}
         <div className="w-full max-w-[1200px] flex flex-col gap-[48px]">{children}</div>
       </div>
