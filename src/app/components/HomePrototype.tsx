@@ -202,7 +202,7 @@ export default function HomePrototype() {
     <SiteLayout
       background={
         /* Background Image - max 1920px, positioned behind content */
-        <div className="absolute left-1/2 top-[80px] w-[1920px] h-[1080px] -translate-x-1/2 z-[2] pointer-events-none hidden lg:block">
+        <div className="fixed left-1/2 top-[80px] w-[1920px] h-[1080px] -translate-x-1/2 z-[2] pointer-events-none hidden lg:block">
           <img alt="" className="w-[1920px] h-[1080px]" src={imgTakeoverAd} />
         </div>
       }
